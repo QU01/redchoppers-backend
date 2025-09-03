@@ -1,0 +1,14 @@
+runtime: python311
+
+service: backend
+
+env_variables:
+  DJANGO_SETTINGS_MODULE: redchoppers_backend.production_settings
+  DATABASE_URL: postgres://USER:PASSWORD@//cloudsql/PROJECT_ID:REGION:INSTANCE_NAME/DATABASE_NAME
+  GS_BUCKET_NAME: redchoppers-static-files
+  
+instance_class: F2
+
+automatic_scaling:
+  min_instances: 1
+  max_instances: 10
